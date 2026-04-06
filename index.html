@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Brief — Monday, April 6, 2026</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0b2447;--navy-mid:#19376d;--navy-accent:#3b6cc7;--navy-light:#e8eef9;
+  --green:#34c759;--amber:#ff9f0a;--red:#ff453a;--bg:#f5f5f7;--card-bg:#ffffff;
+  --text:#1d1d1f;--text-secondary:#6e6e73;--border:#d2d2d7;--brand-tag:#5e5ce6;
+  --creative:#af52de;--substack:#ff6719;--ue-blue:#0078d4;--kids-book:#30b0c7;
+  --client-green:#34c759;--nab-glow:#ff6b35;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 32px;background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.navbar-title h1{font-size:22px;font-weight:700;color:var(--navy)}
+.navbar-title p{font-size:13px;color:var(--text-secondary);margin-top:2px}
+.nav-tabs{display:flex;gap:6px}
+.nav-tab{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;border:1px solid var(--border);background:white;color:var(--text-secondary);cursor:pointer;transition:all 0.2s}
+.nav-tab:hover{background:var(--navy-light);color:var(--navy)}
+.nav-tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.main{max-width:1100px;margin:0 auto;padding:110px 24px 60px}
+section{margin-bottom:40px}
+.section-header{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.section-header .count{font-size:12px;font-weight:600;background:var(--navy-light);color:var(--navy-accent);padding:3px 10px;border-radius:12px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.stat-card{background:var(--card-bg);border-radius:12px;padding:18px 16px;border:1px solid var(--border);text-align:center}
+.stat-card .number{font-size:28px;font-weight:700;color:var(--navy)}
+.stat-card .label{font-size:12px;color:var(--text-secondary);margin-top:2px;text-transform:uppercase;letter-spacing:0.3px}
+.card{background:var(--card-bg);border-radius:12px;padding:16px;border:1px solid var(--border);border-left:4px solid var(--navy-accent);margin-bottom:12px;transition:transform 0.15s,box-shadow 0.15s}
+.card:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.card.yt{border-left-color:#ff0000}
+.card.substack{border-left-color:var(--substack)}
+.card.lore{border-left-color:var(--creative)}
+.card.ue{border-left-color:var(--ue-blue)}
+.card.pitch{border-left-color:var(--creative)}
+.card.brand{border-left-color:var(--brand-tag)}
+.card.client{border-left-color:var(--client-green)}
+.card.music{border-left-color:#ff2d55}
+.card.nab{border-left-color:var(--nab-glow)}
+.card.done{opacity:0.65}
+.card-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-title input[type="checkbox"]{width:18px;height:18px;cursor:pointer;flex-shrink:0}
+.card-status{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;padding:3px 8px;border-radius:4px;background:var(--navy-light);color:var(--navy-accent)}
+.card-description{font-size:13px;color:var(--text-secondary);margin-top:8px;line-height:1.5}
+.card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;padding:3px 8px;border-radius:4px;display:inline-block}
+.tag-yt{background:#ffe5e5;color:#cc0000}
+.tag-substack{background:#fff0e5;color:#cc5200}
+.tag-lore{background:#f5e6ff;color:#8800cc}
+.tag-brand{background:#ededff;color:var(--brand-tag)}
+.tag-ue{background:#e0f0ff;color:#005eb8}
+.tag-creative{background:#f5e6ff;color:var(--creative)}
+.tag-client{background:#e0ffe5;color:#1a8a2e}
+.tag-nab{background:#fff0e5;color:#cc5200}
+.tag-done{background:#e5e5e5;color:#666}
+.tag-task{background:var(--navy-light);color:var(--navy-accent)}
+.phase-bar{display:flex;border-radius:8px;overflow:hidden;margin-top:10px;height:28px;background:#f0f0f2}
+.phase{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:white;padding:0 10px;position:relative;white-space:nowrap}
+.phase.develop{background:var(--navy-accent)}
+.phase.shoot{background:var(--creative)}
+.phase.edit{background:#5ac8fa}
+.phase.publish{background:var(--green)}
+.phase.active-phase{outline:2px solid var(--text);outline-offset:-2px}
+.phase.future{opacity:0.4}
+.phase.done-phase{opacity:0.5}
+.phase-date{font-size:8px;font-weight:400;margin-left:4px;opacity:0.85}
+.meta-chip{font-size:11px;padding:3px 10px;border-radius:12px;background:var(--navy-light);color:var(--navy-accent);font-weight:500}
+.meta-chip.deadline{background:#fff3e0;color:#bf5f00}
+.meta-chip.action{background:#e8f5e9;color:#2e7d32}
+.meta-chip.phase-chip{background:#e3f2fd;color:#1565c0}
+.personal-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;background:#fff3e0;color:#bf5f00;font-size:13px;font-weight:500;margin-bottom:8px;margin-right:8px}
+.alert{padding:12px 16px;border-radius:10px;background:#fff8e1;border:1px solid #ffe082;color:#bf5f00;font-size:13px;font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.alert.red{background:#ffeef0;border-color:#ffcdd2;color:#c62828}
+.push-btn{margin-left:auto;padding:4px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;background:var(--navy-light);color:var(--navy-accent);border:1px solid var(--border);transition:all 0.2s;white-space:nowrap}
+.push-btn:hover{background:var(--navy-accent);color:white}
+.lookahead-divider{margin:28px 0 16px;padding:10px 0;border-top:2px dashed var(--border);font-size:14px;font-weight:600;color:var(--text-secondary)}
+.lookahead .card{opacity:0.7;pointer-events:none}
+.email-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.email-grid h3{font-size:16px;font-weight:700;margin-bottom:12px;color:var(--navy)}
+.email-row{background:var(--card-bg);border-radius:12px;padding:14px 16px;border:1px solid var(--border);margin-bottom:10px;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s}
+.email-row:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.email-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;padding:3px 8px;border-radius:4px;display:inline-block}
+.badge-collab{background:var(--brand-tag);color:white}
+.badge-action{background:var(--red);color:white}
+.badge-fyi{background:var(--amber);color:var(--text)}
+.email-sender{font-size:14px;font-weight:600;color:var(--text);margin-left:8px}
+.email-subject{font-size:13px;color:var(--text-secondary);display:block;margin-top:4px}
+.email-context{font-size:12px;color:var(--text-secondary);margin-top:4px;font-style:italic}
+.email-draft{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:none}
+.email-draft textarea{width:100%;min-height:80px;padding:10px;border-radius:8px;border:1px solid var(--border);font-family:inherit;font-size:13px;line-height:1.5;resize:vertical}
+.draft-actions{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.btn-primary{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;background:var(--navy);color:white;text-decoration:none;display:inline-block;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--navy-mid)}
+.btn-secondary{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;background:var(--navy-light);color:var(--navy);text-decoration:none;display:inline-block;border:none;cursor:pointer}
+.btn-secondary:hover{background:#d8e2f3}
+.task-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.task-grid h3{font-size:16px;font-weight:700;margin-bottom:12px;color:var(--navy)}
+.task-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card-bg);border-radius:8px;border:1px solid var(--border);margin-bottom:6px;transition:opacity 0.2s}
+.task-row input[type="checkbox"]{width:18px;height:18px;cursor:pointer}
+.task-row.completed{opacity:0.5}
+.task-row.completed .task-text{text-decoration:line-through;color:var(--text-secondary)}
+.task-text{font-size:14px;color:var(--text)}
+.task-link{font-size:12px;color:var(--navy-accent);text-decoration:none;margin-top:6px;display:inline-block}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.topic-card{background:var(--card-bg);border-radius:12px;padding:16px;border:1px solid var(--border);transition:transform 0.15s}
+.topic-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.08)}
+.topic-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px}
+.topic-reason{font-size:13px;color:var(--text-secondary)}
+.star-toggle{float:right;cursor:pointer;font-size:18px;color:var(--amber);background:none;border:none;padding:4px}
+.save-starred-btn{margin-top:16px;padding:12px 24px;border-radius:10px;font-size:14px;font-weight:600;background:var(--navy);color:white;border:none;cursor:pointer;display:block;width:100%}
+.save-starred-btn:hover{background:var(--navy-mid)}
+.toast{position:fixed;bottom:20px;right:20px;z-index:200;background:var(--navy);color:white;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:500;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0);pointer-events:auto}
+@media(max-width:768px){
+  .navbar{flex-direction:column;gap:8px;align-items:flex-start;padding:10px 16px}
+  .nav-tabs{flex-wrap:wrap}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .main{padding:120px 16px 32px}
+  .email-grid{grid-template-columns:1fr}
+  .task-grid{grid-template-columns:1fr}
+  .topic-grid{grid-template-columns:1fr}
+  .push-btn{width:100%;margin-top:8px;padding:10px;min-height:44px}
+  .email-row{padding:16px;min-height:44px}
+  .draft-actions{flex-direction:column}
+  .btn-primary,.btn-secondary{width:100%;text-align:center;padding:12px;min-height:44px}
+  .task-row{padding:14px}
+  .task-row input[type="checkbox"]{width:22px;height:22px;min-width:44px;min-height:44px}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-title">
+    <h1>Daily Brief</h1>
+    <p>Zettlab Ships — Spring Break Week &middot; NAB in 12 days</p>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="scrollToSection('pipeline')">Today</button>
+    <button class="nav-tab" onclick="scrollToSection('emails')">Emails</button>
+    <button class="nav-tab" onclick="scrollToSection('tasks')">Tasks</button>
+    <button class="nav-tab" onclick="scrollToSection('topics')">Topics</button>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- STATS BAR -->
+<div class="stats-row">
+  <div class="stat-card"><div class="number">5</div><div class="label">Pipeline Items</div></div>
+  <div class="stat-card"><div class="number">5</div><div class="label">Emails</div></div>
+  <div class="stat-card"><div class="number">3</div><div class="label">Tasks Due</div></div>
+  <div class="stat-card"><div class="number">2</div><div class="label">Brand Deadlines</div></div>
+</div>
+
+<!-- ALERTS -->
+<div class="alert red">&#x26A0; Blackmagic Cloud payment failed ($7.50, card ending 2008) — update payment info ASAP</div>
+<div class="alert">&#128666; ORICO X50 Thunderbolt 5 enclosure is shipping — publishing window Apr 10–30</div>
+
+<!-- TODAY'S PIPELINE -->
+<section id="pipeline">
+  <div class="section-header">Today's Pipeline <span class="count">5 items</span></div>
+
+  <div class="personal-chip">&#128197; Jalen Spring Break — home all week (Apr 6–11)</div>
+
+  <!-- Zettlab D4 AI NAS Review -->
+  <div class="card yt" id="card-zettlab">
+    <div class="card-title">
+      <input type="checkbox" class="item-check" onchange="markPipelineComplete(this, 'Zettlab D4 AI NAS Review')" />
+      Zettlab D4 AI NAS Review
+      <span class="tag tag-yt">YouTube</span>
+      <span class="tag tag-brand">Zettlab</span>
+      <span class="card-status">Filming</span>
+      <button class="push-btn" onclick="pushToNextWorkday(this, 'Zettlab D4 AI NAS Review')">Push &rarr;</button>
+    </div>
+    <div class="phase-bar">
+      <div class="phase develop done-phase" style="flex:2">Develop<span class="phase-date">Complete</span></div>
+      <div class="phase shoot active-phase" style="flex:1">Shoot<span class="phase-date">Wed Apr 9</span></div>
+      <div class="phase edit future" style="flex:2">Edit<span class="phase-date">Apr 10-11</span></div>
+      <div class="phase publish future" style="flex:1">Publish<span class="phase-date">Apr 11-12</span></div>
+    </div>
+    <div class="card-description">Mon blocked by swim + CECRED. Tue blocked by Bubble Planet. Wed-Thu best shoot windows. Edit Fri-Sat, publish by hard deadline.</div>
+    <div class="card-meta">
+      <span class="meta-chip deadline">Hard deadline Apr 12</span>
+      <span class="meta-chip phase-chip">Shoot Wed Apr 9</span>
+    </div>
+  </div>
+
+  <!-- SSD Price Crisis -->
+  <div class="card yt" id="card-ssd">
+    <div class="card-title">
+      <input type="checkbox" class="item-check" onchange="markPipelineComplete(this, 'The SSD Price Crisis')" />
+      The SSD Price Crisis — Continue Research &amp; Scripting
+      <span class="tag tag-yt">YouTube</span>
+      <span class="card-status">Scripting</span>
+      <button class="push-btn" onclick="pushToNextWorkday(this, 'The SSD Price Crisis')">Push &rarr;</button>
+    </div>
+    <div class="phase-bar">
+      <div class="phase develop active-phase" style="flex:3">Develop<span class="phase-date">Apr 6-12</span></div>
+      <div class="phase shoot future" style="flex:1">Shoot<span class="phase-date">Mon Apr 13</span></div>
+      <div class="phase edit future" style="flex:2">Edit<span class="phase-date">Apr 14-16</span></div>
+      <div class="phase publish future" style="flex:1">Publish<span class="phase-date">Fri Apr 17</span></div>
+    </div>
+    <div class="card-description">Spring break = fragmented days, good for research between family time. Script needs to be ready for Mon batch shoot. NAND prices doubled — Phison confirms all 2026 production sold out.</div>
+    <div class="card-meta">
+      <span class="meta-chip phase-chip">Research &amp; Script this week</span>
+      <span class="meta-chip">Batch shoot Mon Apr 13</span>
+    </div>
+  </div>
+
+  <!-- Dehancer Screen Recordings -->
+  <div class="card brand" id="card-dehancer">
+    <div class="card-title">
+      <input type="checkbox" class="item-check" onchange="markPipelineComplete(this, 'Dehancer Screen Recordings')" />
+      Dehancer — Begin Screen Recordings
+      <span class="tag tag-brand">Dehancer</span>
+      <span class="tag tag-task">Task</span>
+      <span class="card-status">Pending</span>
+      <button class="push-btn" onclick="pushToNextWorkday(this, 'Dehancer Screen Recordings')">Push &rarr;</button>
+    </div>
+    <div class="card-description">Capture screen recordings during Zettlab editing downtime. Trial may need renewal (last: Mar 20). Check trial status today.</div>
+    <div class="card-meta">
+      <span class="meta-chip deadline">Trial renewal check</span>
+      <span class="meta-chip">Feeds Fri Apr 17 upload</span>
+    </div>
+  </div>
+
+  <!-- New Genesis Phase 2 -->
+  <div class="card ue" id="card-newgenesis">
+    <div class="card-title">
+      <input type="checkbox" class="item-check" onchange="markPipelineComplete(this, 'New Genesis Phase 2')" />
+      New Genesis Prologue — Phase 2: Build Space Environments
+      <span class="tag tag-ue">Unreal Engine</span>
+      <span class="tag tag-creative">Creative</span>
+      <span class="card-status">Pending</span>
+      <button class="push-btn" onclick="pushToNextWorkday(this, 'New Genesis Phase 2')">Push &rarr;</button>
+    </div>
+    <div class="card-description">Build L_Space level: Earth, Mars, space cruiser, star field, black hole Niagara system. Build L_NewGenesisPlanet: planet model, green sun, height fog. Spring break evenings = good UE time.</div>
+    <div class="card-meta">
+      <span class="meta-chip phase-chip">Phase 2 of 12</span>
+      <span class="meta-chip">Items 2.1-2.2</span>
+      <span class="meta-chip">Final deadline Jul 31</span>
+    </div>
+  </div>
+
+  <!-- Lore Farming -->
+  <div class="card lore" id="card-lorefarm">
+    <div class="card-title">
+      <input type="checkbox" class="item-check" onchange="markPipelineComplete(this, 'Lore Farming Draft 2')" />
+      Lore Farming — Love Made of Code: Finalize Draft 2
+      <span class="tag tag-lore">Lore Farming</span>
+      <span class="tag tag-creative">Creative</span>
+      <span class="card-status">Editing</span>
+      <button class="push-btn" onclick="pushToNextWorkday(this, 'Lore Farming Draft 2')">Push &rarr;</button>
+    </div>
+    <div class="card-description">Continue editing Draft 2 of Elara's story. Target: final polish by end of week. Publish-ready before pre-NAB push (Apr 17).</div>
+    <div class="card-meta">
+      <span class="meta-chip deadline">Publish by Apr 17</span>
+      <span class="meta-chip phase-chip">Draft 2 editing</span>
+    </div>
+  </div>
+
+  <!-- TOMORROW'S LOOKAHEAD -->
+  <div class="lookahead-divider">Tomorrow — Tuesday, April 7</div>
+  <div class="lookahead">
+    <div class="personal-chip">&#127946; Kylo Swim 5:20pm</div>
+    <div class="personal-chip">&#127946; Jalen Swim 6:00pm</div>
+    <div class="personal-chip">&#127799; CECRED EVENT 6:00pm</div>
+
+    <div class="card yt" style="opacity:0.7">
+      <div class="card-title">
+        Zettlab D4 AI NAS Review — Research &amp; Testing continues
+        <span class="tag tag-yt">YouTube</span>
+        <span class="tag tag-brand">Zettlab</span>
+      </div>
+      <div class="card-description">Continue NAS testing, outline script. Shoot window: Wed.</div>
+    </div>
+    <div class="card yt" style="opacity:0.7">
+      <div class="card-title">
+        The SSD Price Crisis — Research &amp; Scripting continues
+        <span class="tag tag-yt">YouTube</span>
+      </div>
+      <div class="card-description">Fragmented day — swim lessons + CECRED. Good for quick research bursts between family time.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIORITY EMAILS -->
+<section id="emails">
+  <div class="section-header">Priority Emails <span class="count">5</span></div>
+  <div class="email-grid">
+    <div>
+      <h3>Needs Response</h3>
+
+      <!-- ORICO Collab -->
+      <div class="email-row" onclick="toggleDraft('draft-orico')">
+        <span class="email-badge badge-collab">Collab</span>
+        <span class="email-sender">Wexler — ORICO</span>
+        <span class="email-subject">Re: Reaching out to Royce Adkins about a possible collaboration</span>
+        <div class="email-context">X50 TB5 enclosure shipping. Wants highlights: TB5 80Gbps + passive cooling. Publishing window Apr 10–30. Affiliate link available.</div>
+        <div class="email-draft" id="draft-orico">
+          <textarea id="draft-orico-text">Hi Wexler,
+
+Appreciate the update and the detailed brief on the cooling system — that's a great hook for the video.
+
+I'll keep an eye out for the delivery and start mapping out the content once it's in hand. Planning to integrate it into my workflow and show the real-world speed tests alongside the thermal performance.
+
+I'll flag the TB5 speeds and the passive cooling design as key talking points. Will also check out the affiliate program.
+
+I'll keep you posted on the timeline once I start production.
+
+Thanks,
+Royce</textarea>
+          <div class="draft-actions">
+            <button class="btn-primary" onclick="event.stopPropagation();copyDraft('draft-orico-text')">Copy Draft to Clipboard</button>
+            <a class="btn-secondary" href="https://mail.google.com/mail/u/0/#all/19bbbb8da1d684c4" target="_blank" onclick="event.stopPropagation()">Open Thread &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aaron Grady — O'Shea Trailer -->
+      <div class="email-row" onclick="toggleDraft('draft-aaron')">
+        <span class="email-badge badge-action">Action</span>
+        <span class="email-sender">Aaron Grady</span>
+        <span class="email-subject">O'SHEA TRAILER</span>
+        <div class="email-context">Sent clip suggestions with timestamps for the O'Shea trailer edit. 11 clip ideas from the interview. Needs acknowledgment + your picks.</div>
+        <div class="email-draft" id="draft-aaron">
+          <textarea id="draft-aaron-text">Hey Aaron,
+
+These are great suggestions — love the selection. The intro options are solid, and that "FUCK YOU AARON" moment is definitely making the cut.
+
+I'll review the full list against the footage and start pulling selects. If I think anything else works well, I'll add it in. I'll keep you posted on progress.
+
+Thanks,
+Royce</textarea>
+          <div class="draft-actions">
+            <button class="btn-primary" onclick="event.stopPropagation();copyDraft('draft-aaron-text')">Copy Draft to Clipboard</button>
+            <a class="btn-secondary" href="https://mail.google.com/mail/u/0/#all/19d4f386d15c2980" target="_blank" onclick="event.stopPropagation()">Open Thread &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blackmagic Cloud -->
+      <div class="email-row" onclick="toggleDraft('draft-bmd')">
+        <span class="email-badge badge-action">Action</span>
+        <span class="email-sender">Blackmagic Design Cloud</span>
+        <span class="email-subject">Blackmagic Cloud Failed Payment</span>
+        <div class="email-context">$7.50 payment failed on card ending 2008. Update payment info in Blackmagic Cloud billing tab.</div>
+        <div class="email-draft" id="draft-bmd">
+          <textarea id="draft-bmd-text">No reply needed — log in to Blackmagic Cloud and update the payment method in account settings > billing tab. Card ending 2008 needs to be replaced.</textarea>
+          <div class="draft-actions">
+            <a class="btn-primary" href="https://cloud.blackmagicdesign.com" target="_blank" onclick="event.stopPropagation()">Open Blackmagic Cloud &rarr;</a>
+            <a class="btn-secondary" href="https://mail.google.com/mail/u/0/#all/19d4ac3b5e821cf0" target="_blank" onclick="event.stopPropagation()">Open Email &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kim Thomas -->
+      <div class="email-row" onclick="toggleDraft('draft-kim')">
+        <span class="email-badge badge-fyi">FYI</span>
+        <span class="email-sender">Kim Thomas</span>
+        <span class="email-subject">Re: From Kim Thomas - SONG ANNOUNCEMENT</span>
+        <div class="email-context">Kim shared her AI-vocal song "Log Out" — originally a dance track, revised to slower tempo. Inspired by losing connection with her husband due to work.</div>
+        <div class="email-draft" id="draft-kim">
+          <textarea id="draft-kim-text">That's dope that you produced the whole thing yourself and iterated on it like that — going from dance track to something more personal is a big creative pivot. The concept behind it hits hard too. Keep creating!</textarea>
+          <div class="draft-actions">
+            <button class="btn-primary" onclick="event.stopPropagation();copyDraft('draft-kim-text')">Copy Draft to Clipboard</button>
+            <a class="btn-secondary" href="https://mail.google.com/mail/u/0/#all/19d587fc49a4bb92" target="_blank" onclick="event.stopPropagation()">Open Thread &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Informational</h3>
+
+      <!-- Freewell -->
+      <div class="email-row" onclick="toggleDraft('draft-freewell')">
+        <span class="email-badge badge-collab">Collab</span>
+        <span class="email-sender">Freewell Marketing (Vicky)</span>
+        <span class="email-subject">Re: Can't Wait to See iPhone Case, Grip &amp; Pro Hybrid Filter in Action!</span>
+        <div class="email-context">Confirmed your NAB integration plan. They're waiting for content links when you publish. Affiliate link: linkmix.co/42782547</div>
+        <div class="email-draft" id="draft-freewell">
+          <textarea id="draft-freewell-text">No reply needed right now — Freewell is good to go. Send them the link when NAB Travel Bag video goes live (Mon Apr 13). Reminder: affiliate link is linkmix.co/42782547</textarea>
+          <div class="draft-actions">
+            <a class="btn-secondary" href="https://mail.google.com/mail/u/0/#all/19d4beb781898ac8" target="_blank" onclick="event.stopPropagation()">Open Thread &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Haeleigh Royall — NAB -->
+      <div class="email-row" onclick="toggleDraft('draft-hae')">
+        <span class="email-badge badge-fyi">FYI</span>
+        <span class="email-sender">Haeleigh Royall — League of Filmmakers</span>
+        <span class="email-subject">Re: NAB League of Filmmakers Interview - Reschedule</span>
+        <div class="email-context">NAB interview rescheduled — Hae confirmed your new slot. All set.</div>
+        <div class="email-draft" id="draft-hae">
+          <textarea id="draft-hae-text">No action needed — NAB interview slot is confirmed.</textarea>
+          <div class="draft-actions">
+            <a class="btn-secondary" href="https://mail.google.com/mail/u/0/#all/19d4b76f4e2b43bc" target="_blank" onclick="event.stopPropagation()">Open Thread &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grass Valley NAB -->
+      <div class="email-row" onclick="toggleDraft('draft-gv')">
+        <span class="email-badge badge-fyi">FYI</span>
+        <span class="email-sender">Benedicte Fauveau — Grass Valley</span>
+        <span class="email-subject">NAB Show 2026: Grass Valley highlights Framelight X workflow innovations</span>
+        <div class="email-context">Pre-NAB announcement: Grass Valley Framelight X — unified capture-to-edit workflow for news/content production. Could be worth a floor visit.</div>
+        <div class="email-draft" id="draft-gv">
+          <textarea id="draft-gv-text">No reply needed — file for NAB floor coverage. Grass Valley Framelight X could be interesting for the workflow innovation angle.</textarea>
+          <div class="draft-actions">
+            <a class="btn-secondary" href="https://mail.google.com/mail/u/0/#all/19d4da3a18b1aa3a" target="_blank" onclick="event.stopPropagation()">Open Thread &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Claude Team Credit -->
+      <div class="email-row" onclick="toggleDraft('draft-claude')">
+        <span class="email-badge badge-fyi">FYI</span>
+        <span class="email-sender">Claude Team</span>
+        <span class="email-subject">A credit for your team, plus discounts on extra usage</span>
+        <div class="email-context">$200 credit for Claude Team plan — redeem by Apr 17. Good for 90 days across Claude Code, Cowork, etc.</div>
+        <div class="email-draft" id="draft-claude">
+          <textarea id="draft-claude-text">Redeem the $200 Claude Team credit before Apr 17. No reply needed — just claim it in account settings.</textarea>
+          <div class="draft-actions">
+            <a class="btn-secondary" href="https://mail.google.com/mail/u/0/#all/19d5589dfa7ddc2d" target="_blank" onclick="event.stopPropagation()">Open Email &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TASKS -->
+<section id="tasks">
+  <div class="section-header">Tasks <span class="count">3</span></div>
+  <div class="task-grid">
+    <div>
+      <h3>High Priority</h3>
+      <div class="task-row" id="task-alabama">
+        <input type="checkbox" onchange="toggleTask(this, 'Finish Alabama full music video')" />
+        <span class="task-text">Finish Alabama full music video</span>
+      </div>
+      <div class="task-row" id="task-barber">
+        <input type="checkbox" onchange="toggleTask(this, 'Start other barber edit')" />
+        <span class="task-text">Start other barber edit</span>
+      </div>
+    </div>
+    <div>
+      <h3>Normal</h3>
+      <div class="task-row" id="task-rokoko">
+        <input type="checkbox" onchange="toggleTask(this, 'Book Rokoko Smartgloves II demo')" />
+        <span class="task-text">Book Rokoko Smartgloves II demo</span>
+      </div>
+    </div>
+  </div>
+  <a class="task-link" href="obsidian://open?vault=MiracleOS&file=Tasks%2FTasks" target="_blank">Edit in Obsidian &rarr;</a>
+</section>
+
+<!-- TRENDING TOPICS -->
+<section id="topics">
+  <div class="section-header">Trending Topics <span class="count">10</span></div>
+  <div class="topic-grid">
+
+    <div class="topic-card" id="topic-0">
+      <button class="star-toggle" onclick="toggleStar(0)">&#9734;</button>
+      <div class="topic-title">"The SSD Price Apocalypse — What Every Creator Needs to Do RIGHT NOW"</div>
+      <div class="topic-reason">Phison CEO confirmed NAND prices doubled and all 2026 production is sold out. 1TB NVMe drives jumped from $62 to $220. You're already scripting this — the data just got more urgent.</div>
+    </div>
+
+    <div class="topic-card" id="topic-1">
+      <button class="star-toggle" onclick="toggleStar(1)">&#9734;</button>
+      <div class="topic-title">"Thunderbolt 5 Changed My Entire Editing Workflow — Here's How"</div>
+      <div class="topic-reason">With the ORICO X50 and Zettlab NAS both in your pipeline, you're uniquely positioned to show TB5's 80Gbps real-world impact on 4K/8K editing. No one else is testing both simultaneously.</div>
+    </div>
+
+    <div class="topic-card" id="topic-2">
+      <button class="star-toggle" onclick="toggleStar(2)">&#9734;</button>
+      <div class="topic-title">"NAB 2026: The 5 Announcements That Actually Matter for Creators"</div>
+      <div class="topic-reason">URSA Cine 6K LF rumors (320fps!), Canon RE-1 retro digital camera, Blackmagic PYXIS 6K getting PDAF — you have booth meetings with BMD, Canon, Insta360, and Lightcraft. First-hand access.</div>
+    </div>
+
+    <div class="topic-card" id="topic-3">
+      <button class="star-toggle" onclick="toggleStar(3)">&#9734;</button>
+      <div class="topic-title">"AI Video Tools Are Cutting Production Costs by 50% — Should You Care?"</div>
+      <div class="topic-reason">Runway Gen-4 solved character consistency, Hollywood editors are quietly adopting AI workflows, and indie budgets dropped from $80K to $16K. Your audience needs the real-world take, not the hype.</div>
+    </div>
+
+    <div class="topic-card" id="topic-4">
+      <button class="star-toggle" onclick="toggleStar(4)">&#9734;</button>
+      <div class="topic-title">"Blackmagic PYXIS 6K Just Got Phase Detection AF — Game Changer or Gimmick?"</div>
+      <div class="topic-reason">New firmware (Camera 10.0.3) adds PDAF to the PYXIS 6K. You have a BMD relationship and NAB meeting in 12 days. Perfect timing to break this down with hands-on authority.</div>
+    </div>
+
+    <div class="topic-card" id="topic-5">
+      <button class="star-toggle" onclick="toggleStar(5)">&#9734;</button>
+      <div class="topic-title">"Your Phone Is a Cinema Camera Now — Smartphone Filming in 2026"</div>
+      <div class="topic-reason">Blackmagic Camera App + Freewell Pro Hybrid Filters = phone filmmaking that actually holds up. You're already bringing the Freewell kit to NAB. Show the footage vs. your Nikon ZR.</div>
+    </div>
+
+    <div class="topic-card" id="topic-6">
+      <button class="star-toggle" onclick="toggleStar(6)">&#9734;</button>
+      <div class="topic-title">"Canon's Retro Digital Camera Could Outsell Everything at NAB"</div>
+      <div class="topic-reason">The rumored Canon RE-1 is a digital homage to the 1976 AE-1 — film simulations, tactile dials, 32.5MP. You have a Canon booth visit scheduled. This is going to be the most-talked-about reveal.</div>
+    </div>
+
+    <div class="topic-card" id="topic-7">
+      <button class="star-toggle" onclick="toggleStar(7)">&#9734;</button>
+      <div class="topic-title">"I Tested a Fanless NVMe Enclosure at 6000MB/s — No Throttling"</div>
+      <div class="topic-reason">The ORICO X50's bio-inspired hydrogel cooling claims &le;45&deg;C under full load at 0dB. Your audience loves thermal + speed tests. Direct comparison to your existing workflow.</div>
+    </div>
+
+    <div class="topic-card" id="topic-8">
+      <button class="star-toggle" onclick="toggleStar(8)">&#9734;</button>
+      <div class="topic-title">"The Camera Industry Is Slowing Down — Here's What That Means for You"</div>
+      <div class="topic-reason">RedShark reports a camera industry slowdown with compact revival and memory crisis. Ties directly to your SSD story and gives you a big-picture industry angle your channel hasn't covered yet.</div>
+    </div>
+
+    <div class="topic-card" id="topic-9">
+      <button class="star-toggle" onclick="toggleStar(9)">&#9734;</button>
+      <div class="topic-title">"Lightcraft Spark Story: The AI Tool No One Is Talking About Yet"</div>
+      <div class="topic-reason">You have a private demo with CEO Eliot Mack at NAB (Booth N3148, Mon Apr 20). This is under embargo now but will be huge post-NAB. Start prepping the angle.</div>
+    </div>
+
+  </div>
+  <button class="save-starred-btn" onclick="saveStarredTopics()">Save Starred Topics to Vault</button>
+</section>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== CONFIG =====
+const OBSIDIAN_API = {
+  base: 'https://127.0.0.1:27124',
+  token: ''
+};
+
+// ===== IN-MEMORY STATE =====
+var starredTopics = [];
+var completedPipeline = [];
+var completedTasks = [];
+
+// ===== NAV SCROLL =====
+function scrollToSection(id) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 3000);
+}
+
+// ===== PIPELINE =====
+function markPipelineComplete(cb, title) {
+  var card = cb.closest('.card');
+  if (cb.checked) {
+    card.classList.add('done');
+    completedPipeline.push(title);
+    showToast('\u2713 Marked complete');
+    syncPipelineComplete(title);
+  } else {
+    card.classList.remove('done');
+    completedPipeline = completedPipeline.filter(function(t) { return t !== title; });
+  }
+}
+
+function pushToNextWorkday(btn, title) {
+  var today = new Date(2026, 3, 6);
+  var next = new Date(today);
+  next.setDate(next.getDate() + 1);
+  while (next.getDay() === 0 || next.getDay() === 6) {
+    next.setDate(next.getDate() + 1);
+  }
+  var days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var label = days[next.getDay()] + ', ' + months[next.getMonth()] + ' ' + next.getDate();
+  var card = btn.closest('.card');
+  card.style.opacity = '0.5';
+  var badge = document.createElement('span');
+  badge.className = 'meta-chip';
+  badge.textContent = '\u2192 ' + label;
+  card.querySelector('.card-meta').appendChild(badge);
+  showToast('\u2192 Pushed to ' + label);
+  syncPipelinePush(title);
+}
+
+// ===== EMAIL DRAFTS =====
+function toggleDraft(id) {
+  var d = document.getElementById(id);
+  d.style.display = d.style.display === 'block' ? 'none' : 'block';
+}
+
+function copyDraft(textareaId) {
+  var ta = document.getElementById(textareaId);
+  navigator.clipboard.writeText(ta.value).then(function() {
+    showToast('\u2713 Draft copied to clipboard');
+  }).catch(function() {
+    ta.select();
+    document.execCommand('copy');
+    showToast('\u2713 Draft copied to clipboard');
+  });
+}
+
+// ===== TASKS =====
+function toggleTask(cb, taskText) {
+  var row = cb.closest('.task-row');
+  if (cb.checked) {
+    row.classList.add('completed');
+    completedTasks.push(taskText);
+    showToast('\u2713 Task complete');
+    syncTaskComplete(taskText, true);
+  } else {
+    row.classList.remove('completed');
+    completedTasks = completedTasks.filter(function(t) { return t !== taskText; });
+    syncTaskComplete(taskText, false);
+  }
+}
+
+// ===== TOPIC STARRING =====
+function toggleStar(idx) {
+  var card = document.getElementById('topic-' + idx);
+  var btn = card.querySelector('.star-toggle');
+  var title = card.querySelector('.topic-title').textContent;
+  var reason = card.querySelector('.topic-reason').textContent;
+  var i = starredTopics.findIndex(function(t) { return t.idx === idx; });
+  if (i >= 0) {
+    starredTopics.splice(i, 1);
+    btn.innerHTML = '&#9734;';
+    showToast('Unstarred');
+  } else {
+    starredTopics.push({ idx: idx, title: title, reason: reason });
+    btn.innerHTML = '&#9733;';
+    showToast('\u2605 Starred');
+  }
+}
+
+function saveStarredTopics() {
+  if (starredTopics.length === 0) {
+    showToast('No topics starred');
+    return;
+  }
+  var today = '2026-04-06';
+  var lines = starredTopics.map(function(t) {
+    return '- ' + t.title + ' \u2014 ' + t.reason.substring(0, 120) + '... (saved ' + today + ')';
+  }).join('\n');
+
+  obsidianAppend('Branches/Social Content/YouTube/Future Topics/Saved Topics.md', '\n' + lines + '\n', function(ok) {
+    if (ok) {
+      showToast('\u2713 Saved ' + starredTopics.length + ' topics to vault');
+    } else {
+      navigator.clipboard.writeText(lines).then(function() {
+        showToast('Couldn\'t sync \u2014 topics copied to clipboard');
+      }).catch(function() {
+        showToast('Couldn\'t sync \u2014 copy manually');
+      });
+    }
+  });
+}
+
+// ===== OBSIDIAN SYNC =====
+function obsidianRequest(method, path, body, cb) {
+  if (!OBSIDIAN_API.token) { cb(false); return; }
+  var xhr = new XMLHttpRequest();
+  xhr.open(method, OBSIDIAN_API.base + path, true);
+  xhr.setRequestHeader('Authorization', 'Bearer ' + OBSIDIAN_API.token);
+  xhr.setRequestHeader('Content-Type', 'application/json');
+  xhr.onload = function() { cb(xhr.status >= 200 && xhr.status < 300, xhr.responseText); };
+  xhr.onerror = function() { cb(false); };
+  try { xhr.send(body ? JSON.stringify(body) : null); } catch(e) { cb(false); }
+}
+
+function obsidianRead(filePath, cb) {
+  obsidianRequest('GET', '/vault/' + encodeURIComponent(filePath), null, function(ok, text) {
+    cb(ok ? text : null);
+  });
+}
+
+function obsidianWrite(filePath, content, cb) {
+  obsidianRequest('PUT', '/vault/' + encodeURIComponent(filePath), content, cb);
+}
+
+function obsidianAppend(filePath, content, cb) {
+  obsidianRequest('POST', '/vault/' + encodeURIComponent(filePath), { content: content }, function(ok) {
+    cb(ok);
+  });
+}
+
+function syncTaskComplete(taskText, isComplete) {
+  obsidianRead('Tasks/Tasks.md', function(content) {
+    if (!content) return;
+    var from = isComplete ? '- [ ] ' + taskText : '- [x] ' + taskText;
+    var to = isComplete ? '- [x] ' + taskText : '- [ ] ' + taskText;
+    var updated = content.replace(from, to);
+    obsidianWrite('Tasks/Tasks.md', updated, function() {});
+  });
+}
+
+function syncPipelineComplete(title) {
+  // Pipeline sync via Obsidian REST API — updates JSON status to completed
+  obsidianRead('Branches/Social Content/april-2026-pipeline-data.json', function(content) {
+    if (!content) return;
+    try {
+      var data = JSON.parse(content);
+      // Walk weeks and items to find the matching title
+      data.weeks.forEach(function(w) {
+        w.items.forEach(function(item) {
+          if (item.title && item.title.indexOf(title) >= 0) {
+            item.status = 'completed';
+          }
+        });
+      });
+      obsidianWrite('Branches/Social Content/april-2026-pipeline-data.json', JSON.stringify(data, null, 2), function() {});
+    } catch(e) {}
+  });
+}
+
+function syncPipelinePush(title) {
+  // Pipeline push — updates dates in the JSON
+  obsidianRead('Branches/Social Content/april-2026-pipeline-data.json', function(content) {
+    if (!content) return;
+    try {
+      var data = JSON.parse(content);
+      data.weeks.forEach(function(w) {
+        w.items.forEach(function(item) {
+          if (item.title && item.title.indexOf(title) >= 0) {
+            item.status = 'pushed';
+          }
+        });
+      });
+      obsidianWrite('Branches/Social Content/april-2026-pipeline-data.json', JSON.stringify(data, null, 2), function() {});
+    } catch(e) {}
+  });
+}
+</script>
+
+</body>
+</html>
